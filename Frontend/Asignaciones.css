@@ -1,0 +1,115 @@
+@import "./Org.css";
+
+#assignment-modal .modal-header {
+  background: #156d7b;
+  color: #fff;
+}
+
+#assignment-modal .modal-header h2 {
+  color: #fff;
+}
+
+#assignment-modal .modal-close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.filters-row {
+  grid-template-columns: repeat(5, minmax(150px, 1fr)) 1.4fr;
+}
+
+.assignments-search-field {
+  min-width: 280px;
+}
+
+.employees-table {
+  min-width: 1520px;
+}
+
+.employees-table th:nth-child(1),
+.employees-table td:nth-child(1) {
+  min-width: 92px;
+}
+
+.employees-table th:nth-child(2),
+.employees-table td:nth-child(2) {
+  min-width: 220px;
+}
+
+.employees-table th:nth-child(3),
+.employees-table td:nth-child(3) {
+  min-width: 170px;
+}
+
+.employees-table th:nth-child(4),
+.employees-table td:nth-child(4) {
+  min-width: 170px;
+}
+
+.employees-table th:nth-child(5),
+.employees-table td:nth-child(5) {
+  min-width: 200px;
+}
+
+.employees-table th:nth-child(6),
+.employees-table td:nth-child(6) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(7),
+.employees-table td:nth-child(7) {
+  min-width: 98px;
+}
+
+.employees-table th:nth-child(8),
+.employees-table td:nth-child(8) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(9),
+.employees-table td:nth-child(9) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(10),
+.employees-table td:nth-child(10) {
+  min-width: 140px;
+}
+
+.assignment-employee {
+  font-weight: 700;
+  color: #1f1f24;
+}
+
+.assignment-type-chip,
+.assignment-status-chip,
+.assignment-progress-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #dad9de;
+  color: #34333a;
+}
+
+.assignment-progress-chip {
+  min-width: 96px;
+}
+
+.assignment-status-chip.is-completed {
+  background: #cdccd2;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 1280px) {
+  .filters-row {
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+  }
+
+  .assignments-search-field {
+    min-width: 100%;
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,85 @@
+@import "./Org.css";
+
+#competency-modal .modal-panel {
+  border-radius: 0;
+}
+
+#competency-modal .modal-header {
+  background: #156d7b;
+  color: #fff;
+}
+
+#competency-modal .modal-header h2 {
+  color: #fff;
+}
+
+#competency-modal .modal-close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.filters-row {
+  grid-template-columns: 1fr 1fr 2.4fr;
+}
+
+.employees-table {
+  min-width: 1540px;
+}
+
+.employees-table th:nth-child(1),
+.employees-table td:nth-child(1) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(2),
+.employees-table td:nth-child(2) {
+  min-width: 170px;
+}
+
+.employees-table th:nth-child(3),
+.employees-table td:nth-child(3) {
+  min-width: 260px;
+}
+
+.employees-table th:nth-child(4),
+.employees-table td:nth-child(4) {
+  min-width: 100px;
+}
+
+.employees-table th:nth-child(5),
+.employees-table td:nth-child(5) {
+  min-width: 110px;
+}
+
+.employees-table th:nth-child(6),
+.employees-table td:nth-child(6) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(7),
+.employees-table td:nth-child(7) {
+  min-width: 120px;
+}
+
+.employees-table th:nth-child(8),
+.employees-table td:nth-child(8) {
+  min-width: 130px;
+}
+
+.employees-table th:nth-child(9),
+.employees-table td:nth-child(9) {
+  min-width: 150px;
+}
+
+.employees-table th:nth-child(10),
+.employees-table td:nth-child(10) {
+  min-width: 110px;
+}
+
+.competency-name {
+  font-weight: 700;
+}
+
+.competency-type {
+  font-weight: 600;
+}

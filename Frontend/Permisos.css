@@ -1,0 +1,323 @@
+@import "./Org.css";
+
+.org-main {
+  height: 100dvh;
+}
+
+.org-content {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 40px;
+  scrollbar-gutter: stable;
+}
+
+.permissions-toolbar {
+  gap: 10px;
+  padding-left: 32px;
+}
+
+.permissions-strip {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(220px, 0.9fr) minmax(320px, 1.7fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.permissions-search-field {
+  min-width: 320px;
+}
+
+.permissions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.permissions-card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  overflow: hidden;
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.permissions-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+  padding: 14px 18px 0;
+}
+
+.permissions-card-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.permissions-card-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.permissions-primary {
+  min-width: 172px;
+}
+
+.permissions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.permissions-card .table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.permissions-table {
+  width: 100%;
+  min-width: 620px;
+  max-width: none;
+  border-collapse: collapse;
+}
+
+.permissions-table th,
+.permissions-table td {
+  border: 1px solid rgba(211, 211, 215, 0.9);
+  padding: 12px 12px;
+  background: rgba(255, 255, 255, 0.78);
+  vertical-align: middle;
+}
+
+.permissions-table th {
+  background: rgba(241, 240, 243, 0.98);
+  text-align: left;
+}
+
+.users-table th:nth-child(1),
+.users-table td:nth-child(1) {
+  width: 90px;
+}
+
+.users-table th:nth-child(2),
+.users-table td:nth-child(2) {
+  min-width: 100px;
+}
+
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+  min-width: 180px;
+}
+
+.users-table th:nth-child(4),
+.users-table td:nth-child(4),
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+  min-width: 140px;
+}
+
+.system-permissions-table th:nth-child(1),
+.system-permissions-table td:nth-child(1) {
+  width: 130px;
+}
+
+.system-permissions-table th:nth-child(2),
+.system-permissions-table td:nth-child(2) {
+  min-width: 220px;
+}
+
+.system-permissions-table th:nth-child(3),
+.system-permissions-table td:nth-child(3) {
+  min-width: 180px;
+}
+
+.permission-module-chip,
+.user-status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.permission-module-chip {
+  background: rgba(0, 0, 0, 0.06);
+  color: #4a4a4a;
+}
+
+.user-status-chip {
+  background: rgba(108, 151, 70, 0.14);
+  color: #486e2b;
+}
+
+.user-status-chip.is-inactive,
+.user-status-chip.is-blocked {
+  background: rgba(213, 59, 69, 0.12);
+  color: #a52a33;
+}
+
+.user-status-chip.is-pending {
+  background: rgba(224, 147, 49, 0.12);
+  color: #9b5f16;
+}
+
+.permissions-summary-card {
+  margin-top: 16px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.permissions-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 1rem;
+}
+
+.permissions-table tbody tr[data-user-id],
+.permissions-table tbody tr[data-permission-id] {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+  cursor: pointer;
+}
+
+.users-table tbody tr[data-user-id]:hover td,
+.system-permissions-table tbody tr[data-permission-id]:hover td {
+  background: rgba(21, 109, 123, 0.06);
+}
+
+.users-table tbody tr.is-selected td,
+.system-permissions-table tbody tr.is-selected td {
+  background: rgba(21, 109, 123, 0.12);
+}
+
+.users-table tbody tr.is-selected,
+.system-permissions-table tbody tr.is-selected {
+  box-shadow: inset 4px 0 0 #156d7b;
+}
+
+.user-id-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expand-user-button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(207, 45, 45, 0.26);
+  border-radius: 8px;
+  background: #fff6f4;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.expand-user-button:hover {
+  background: rgba(207, 45, 45, 0.12);
+}
+
+.user-permissions-row td {
+  background: rgba(248, 245, 243, 0.95);
+}
+
+.user-permissions-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.user-permissions-list {
+  display: grid;
+  gap: 8px;
+}
+
+.user-permission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.user-permission-chip {
+  display: inline-block;
+  color: #111;
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+.user-permission-remove {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.user-permission-remove:hover {
+  background: rgba(207, 45, 45, 0.08);
+}
+
+.user-permission-remove img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.user-permissions-empty {
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 1220px) {
+  .permissions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .permissions-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .permissions-search-field {
+    grid-column: 1 / -1;
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .permissions-toolbar {
+    padding-left: 16px;
+  }
+
+  .permissions-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .permissions-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

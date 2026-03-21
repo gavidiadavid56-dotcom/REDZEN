@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Perfil.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Perfil</h1>
+        </div>
+
+        <section class="table-card profile-card">
+          <div class="profile-header">
+            <img src="./icons/icon-team.png" alt="" aria-hidden="true" />
+            <div>
+              <h2 id="profile-name">Cargando...</h2>
+              <p id="profile-email">--</p>
+            </div>
+          </div>
+
+          <div class="profile-grid" id="profile-grid">
+            <article class="profile-item">
+              <h3>Estado</h3>
+              <p id="profile-status">--</p>
+            </article>
+            <article class="profile-item">
+              <h3>Permisos</h3>
+              <p id="profile-permissions">--</p>
+            </article>
+          </div>
+
+          <div class="profile-actions">
+            <button class="secondary-button" id="profile-switch" type="button">Cambiar cuenta</button>
+            <button class="primary-button" id="profile-logout" type="button">Cerrar sesion</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Perfil.js"></script>
+  </body>
+</html>

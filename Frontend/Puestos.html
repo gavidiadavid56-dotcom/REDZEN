@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puestos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Puestos.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Catalogo de Puestos</h1>
+        </div>
+
+        <section class="toolbar-row" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="insert" role="menuitem">Insertar</button>
+              <button class="file-menu-item" type="button" data-file-action="edit" role="menuitem" disabled>Editar</button>
+              <button class="file-menu-item" type="button" data-file-action="delete" role="menuitem" disabled>Borrar</button>
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+            </div>
+          </div>
+          <button class="toolbar-button icon-only-button" type="button" id="new-position-button" aria-label="Insertar" title="Insertar">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="edit-position-button" aria-label="Editar" title="Editar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-editar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="delete-position-button" aria-label="Borrar" title="Borrar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-borrar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="refresh-button" aria-label="Refrescar" title="Refrescar">
+            <img class="toolbar-icon" src="./icons/icon-org-refrescar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="filters-row is-disabled" aria-label="Filtros" id="filters-row">
+          <label class="filter-field">
+            <select id="area-filter" disabled>
+              <option value="">Area</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <select id="level-filter" disabled>
+              <option value="">Nivel</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <select id="status-filter" disabled>
+              <option value="">Estado</option>
+            </select>
+          </label>
+          <label class="search-field positions-search-field">
+            <input id="position-search" type="search" placeholder="Buscar puesto" disabled />
+            <button type="button" class="search-button" aria-label="Buscar" disabled></button>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrapper">
+            <table class="employees-table">
+              <thead>
+                <tr>
+                  <th>Clave</th>
+                  <th>Nombre del Puesto</th>
+                  <th>Area</th>
+                  <th>Nivel</th>
+                  <th>Jefe Directo</th>
+                  <th>Estado</th>
+                  <th>Ultima Actualizacion</th>
+                  <th>Version</th>
+                </tr>
+              </thead>
+              <tbody id="positions-table-body">
+                <tr>
+                  <td colspan="8" class="table-state">Cargando datos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="results-count" id="results-count">0-0 de 0</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="position-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="position-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="position-modal-title">Nuevo Puesto</h2>
+          </div>
+          <button class="modal-close" type="button" id="position-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <form class="employee-form" id="position-form">
+          <label class="form-field">
+            <span>Clave</span>
+            <input type="text" name="code" placeholder="PST-001" required />
+          </label>
+          <label class="form-field">
+            <span>Nombre del puesto</span>
+            <input type="text" name="name" required />
+          </label>
+          <label class="form-field">
+            <span>Area</span>
+            <input type="text" name="area" required />
+          </label>
+          <label class="form-field">
+            <span>Nivel</span>
+            <select name="level" required>
+              <option value="">Selecciona un nivel</option>
+              <option value="Operativo">Operativo</option>
+              <option value="Coordinacion">Coordinacion</option>
+              <option value="Gerencia">Gerencia</option>
+              <option value="Direccion">Direccion</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Jefe directo / puesto superior</span>
+            <input type="text" name="manager" required />
+          </label>
+          <label class="form-field">
+            <span>Estado</span>
+            <select name="status" required>
+              <option value="">Selecciona un estado</option>
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Version</span>
+            <input type="text" name="version" placeholder="v1.0" required />
+          </label>
+          <label class="form-field">
+            <span>Ubicacion (opcional)</span>
+            <input type="text" name="location" />
+          </label>
+          <label class="form-field">
+            <span>Tipo</span>
+            <select name="jobType" required>
+              <option value="">Selecciona un tipo</option>
+              <option value="Tiempo completo">Tiempo completo</option>
+              <option value="Voluntariado">Voluntariado</option>
+              <option value="Becario">Becario</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Reporta a</span>
+            <input type="text" name="reportsTo" required />
+          </label>
+          <label class="form-field">
+            <span>Puestos a cargo (separados por coma)</span>
+            <input type="text" name="directReports" />
+          </label>
+          <label class="form-field form-field-full">
+            <span>Proposito del puesto</span>
+            <textarea name="purpose" rows="3" required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <p class="form-message" id="position-form-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="position-form-cancel">Cancelar</button>
+              <button class="primary-button" type="submit" id="position-form-submit">Guardar</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="position-detail-modal" aria-hidden="true">
+      <section class="modal-panel detail-modal-panel" role="dialog" aria-modal="true" aria-labelledby="position-detail-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="position-detail-title">Ficha de Puesto</h2>
+            <p id="position-detail-copy"></p>
+          </div>
+          <button class="modal-close" type="button" id="position-detail-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <div class="position-detail-tabs" id="position-detail-tabs">
+          <button type="button" class="position-tab active" data-detail-tab="general">General</button>
+          <button type="button" class="position-tab" data-detail-tab="responsibilities">Responsabilidades</button>
+          <button type="button" class="position-tab" data-detail-tab="competencies">Competencias requeridas</button>
+          <button type="button" class="position-tab" data-detail-tab="requirements">Requisitos del puesto</button>
+          <button type="button" class="position-tab" data-detail-tab="documents">Documentos asociados</button>
+        </div>
+
+        <div class="position-detail-body">
+          <section class="detail-tab-panel active" data-detail-panel="general">
+            <div class="detail-grid" id="detail-general-grid"></div>
+          </section>
+          <section class="detail-tab-panel" data-detail-panel="responsibilities">
+            <div class="detail-table-wrapper">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>Actividad / funcion</th>
+                    <th>Descripcion</th>
+                    <th>Prioridad</th>
+                    <th>% tiempo</th>
+                    <th>Evidencia / entregable</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-responsibilities-body"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="detail-tab-panel" data-detail-panel="competencies">
+            <p class="detail-helper-copy">Alineado con el modulo de Competencias para cuantificar lo esperado.</p>
+            <div class="detail-table-wrapper">
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th>Competencia</th>
+                    <th>Tipo</th>
+                    <th>Nivel requerido</th>
+                    <th>Peso %</th>
+                    <th>Evidencia requerida</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-competencies-body"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="detail-tab-panel" data-detail-panel="requirements">
+            <div class="detail-grid" id="detail-requirements-grid"></div>
+          </section>
+          <section class="detail-tab-panel" data-detail-panel="documents">
+            <ul class="documents-list" id="detail-documents-list"></ul>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="confirm-modal" aria-hidden="true">
+      <section class="modal-panel confirm-modal-panel" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="confirm-modal-title">Confirmar accion</h2>
+            <p id="confirm-modal-copy">Deseas continuar?</p>
+          </div>
+          <button class="modal-close" type="button" id="confirm-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <div class="confirm-modal-actions">
+          <button class="secondary-button" type="button" id="confirm-modal-cancel">Cancelar</button>
+          <button class="primary-button" type="button" id="confirm-modal-accept">Confirmar</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Puestos.js"></script>
+  </body>
+</html>

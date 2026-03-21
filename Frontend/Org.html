@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organizacion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Org.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Organización</h1>
+        </div>
+
+        <section class="toolbar-row" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="insert" role="menuitem">Insertar</button>
+              <button class="file-menu-item" type="button" data-file-action="edit" role="menuitem" disabled>Editar</button>
+              <button class="file-menu-item" type="button" data-file-action="delete" role="menuitem" disabled>Borrar</button>
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+            </div>
+          </div>
+          <button class="toolbar-button icon-only-button" type="button" id="new-employee-button" aria-label="Insertar" title="Insertar">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="edit-employee-button" aria-label="Editar" title="Editar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-editar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="delete-employee-button" aria-label="Borrar" title="Borrar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-borrar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="refresh-button" aria-label="Refrescar" title="Refrescar">
+            <img class="toolbar-icon" src="./icons/icon-org-refrescar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="filters-row is-disabled" aria-label="Filtros" id="filters-row">
+          <label class="filter-field">
+            <select id="area-filter" disabled>
+              <option value="">Area</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="position-filter" disabled>
+              <option value="">Puesto</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="manager-filter" disabled>
+              <option value="">Jefe Directo</option>
+            </select>
+          </label>
+
+          <label class="search-field">
+            <input id="employee-search" type="search" placeholder="Buscar empleado" disabled />
+            <button type="button" class="search-button" aria-label="Buscar" disabled></button>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrapper">
+            <table class="employees-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Puesto</th>
+                  <th>Area</th>
+                  <th>Jefe Directo</th>
+                  <th>Email</th>
+                  <th>Telefono</th>
+                  <th>Fecha de Ingreso</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="employees-table-body">
+                <tr>
+                  <td colspan="8" class="table-state">Cargando datos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="results-count" id="results-count">0-0 de 0</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="employee-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="employee-modal-title">Nuevo Empleado</h2>
+          </div>
+          <button class="modal-close" type="button" id="employee-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <form class="employee-form" id="employee-form">
+          <label class="form-field">
+            <span>Nombre completo</span>
+            <input type="text" name="full_name" required />
+          </label>
+
+          <label class="form-field">
+            <span>Correo electronico</span>
+            <input type="email" name="email" required />
+          </label>
+
+          <label class="form-field">
+            <span>Telefono</span>
+            <input type="tel" name="phone" />
+          </label>
+
+          <label class="form-field" id="employee-password-field">
+            <span>Contrasena</span>
+            <input type="password" name="password" required />
+          </label>
+
+          <label class="form-field">
+            <span>Puesto / Rol</span>
+            <select name="position_name" id="employee-role" required>
+              <option value="">Selecciona un puesto</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Area</span>
+            <select name="area_name" id="employee-team">
+              <option value="">Sin area</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Jefe directo</span>
+            <select name="manager_id" id="employee-manager">
+              <option value="">Sin jefe directo</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Estado</span>
+            <select name="status" id="employee-status" required>
+              <option value="">Selecciona un estado</option>
+            </select>
+          </label>
+
+          <div class="form-actions">
+            <p class="form-message" id="employee-form-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="employee-form-cancel">
+                Cancelar
+              </button>
+              <button class="primary-button" type="submit" id="employee-form-submit">
+                Guardar
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="confirm-modal" aria-hidden="true">
+      <section class="modal-panel confirm-modal-panel" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="confirm-modal-title">Confirmar accion</h2>
+            <p id="confirm-modal-copy">¿Deseas continuar?</p>
+          </div>
+          <button class="modal-close" type="button" id="confirm-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <div class="confirm-modal-actions">
+          <button class="secondary-button" type="button" id="confirm-modal-cancel">Cancelar</button>
+          <button class="primary-button" type="button" id="confirm-modal-accept">Confirmar</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Org.js"></script>
+  </body>
+</html>

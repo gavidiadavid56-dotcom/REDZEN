@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./E360.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo E360</h1>
+        </div>
+
+        <section class="toolbar-row e360-toolbar" aria-label="Acciones E360">
+          <button class="toolbar-button file-menu-button" type="button" id="back-to-evaluations-button">
+            Evaluaciones
+          </button>
+          <button class="toolbar-button file-menu-button" type="button" id="save-e360-button">
+            Guardar
+          </button>
+          <button class="toolbar-button file-menu-button" type="button" id="refresh-e360-button">
+            Refrescar
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar" aria-pressed="false">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="e360-header-grid" aria-label="Resumen de evaluacion">
+          <article class="e360-summary-card">
+            <span class="e360-summary-label">Evaluado</span>
+            <strong id="evaluated-name">--</strong>
+            <p id="evaluated-role">--</p>
+          </article>
+          <article class="e360-summary-card">
+            <span class="e360-summary-label">Evaluador</span>
+            <strong id="evaluator-name">--</strong>
+            <p id="evaluation-relationship">--</p>
+          </article>
+          <article class="e360-summary-card">
+            <span class="e360-summary-label">Ciclo</span>
+            <strong id="evaluation-period">--</strong>
+            <p id="evaluation-created-at">--</p>
+          </article>
+          <article class="e360-summary-card">
+            <span class="e360-summary-label">Estado</span>
+            <strong id="evaluation-status">--</strong>
+            <p id="save-message" aria-live="polite">Sin cambios guardados.</p>
+          </article>
+        </section>
+
+        <section class="filters-row e360-filters hidden" aria-label="Filtros del cuestionario" id="filters-row">
+          <label class="filter-field">
+            <select id="competency-filter">
+              <option value="">Competencia</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="question-status-filter">
+              <option value="">Estado</option>
+              <option value="answered">Respondida</option>
+              <option value="pending">Pendiente</option>
+            </select>
+          </label>
+
+          <label class="search-field e360-search-field">
+            <input id="question-search" type="search" placeholder="Buscar pregunta" />
+            <button type="button" class="search-button" aria-label="Buscar"></button>
+          </label>
+        </section>
+
+        <section class="table-card e360-card">
+          <div class="e360-questions-head">
+            <div>
+              <h2>Preguntas</h2>
+              <p>Administra las preguntas desde la columna de acceso directo.</p>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="e360-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Pregunta</th>
+                  <th>Ir a</th>
+                  <th>1</th>
+                  <th>2</th>
+                  <th>3</th>
+                  <th>4</th>
+                  <th>5</th>
+                </tr>
+              </thead>
+              <tbody id="questionnaire-body">
+                <tr>
+                  <td colspan="8" class="table-state">Cargando cuestionario...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="e360-stats-row">
+            <div>Total preguntas: <strong id="total-questions">0</strong></div>
+            <div>Respondidas: <strong id="answered-questions">0</strong></div>
+            <div>Pendientes: <strong id="pending-questions">0</strong></div>
+            <div>Promedio parcial: <strong id="average-score">--</strong></div>
+          </div>
+
+          <label class="e360-observations">
+            <span>Comentarios</span>
+            <textarea id="overall-comment" rows="4" placeholder="Escribe observaciones generales de la evaluacion."></textarea>
+          </label>
+        </section>
+      </section>
+    </main>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./E360.js"></script>
+  </body>
+</html>

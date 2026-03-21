@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio</title>
+    <link rel="icon" href="./icons/LogoF.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <button
+            class="sidebar-toggle"
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Colapsar menu lateral"
+            aria-expanded="true"
+          >
+            <img src="./icons/menu.png" alt="" aria-hidden="true" />
+          </button>
+
+          <a class="sidebar-logo" href="./home.html" data-module-link data-module-name="home" aria-label="Ir a home">
+            <img src="./icons/Logo_CompletoBF.png" alt="So&#241;ar Despierto" />
+          </a>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="Principal">
+          <a href="./Org.html" class="menu-item" data-module-link data-module-name="organizacion">
+            <img src="./icons/icon-organizacion.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Organizaci&#243;n</span>
+          </a>
+          <a href="./Competencias.html" class="menu-item" data-module-link data-module-name="competencias">
+            <img src="./icons/icon-competencias.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Competencias</span>
+          </a>
+          <a href="./Puestos.html" class="menu-item" data-module-link data-module-name="puestos">
+            <img src="./icons/icon-team.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Puestos</span>
+          </a>
+          <a href="#" class="menu-item" data-module-name="documentos">
+            <img src="./icons/icon-documentos.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Documentos</span>
+          </a>
+          <a href="./Asignaciones.html" class="menu-item" data-module-link data-module-name="asignaciones">
+            <img src="./icons/icon-asignaciones.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Asignaciones</span>
+          </a>
+          <a href="./Evaluaciones.html" class="menu-item" data-module-link data-module-name="evaluaciones">
+            <img src="./icons/icon-evaluaciones.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Evaluaciones</span>
+          </a>
+          <a href="./Permisos.html" class="menu-item" data-module-link data-module-name="permisos">
+            <img src="./icons/permisos.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Permisos</span>
+          </a>
+          <a href="./Reportes.html" class="menu-item" data-module-link data-module-name="reportes">
+            <img src="./icons/icon-reportes.png" class="menu-icon" alt="" aria-hidden="true" />
+            <span>Reportes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">Retzen Software © </div>
+      </aside>
+
+      <main class="content-shell">
+        <iframe
+          id="module-frame"
+          class="module-frame"
+          title="Contenido del módulo"
+          src="./home.html"
+        ></iframe>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

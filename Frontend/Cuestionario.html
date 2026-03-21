@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuestionario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Cuestionario.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Cuestionario</h1>
+        </div>
+
+        <section class="toolbar-row" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="insert" role="menuitem">Insertar</button>
+              <button class="file-menu-item" type="button" data-file-action="edit" role="menuitem" disabled>Editar</button>
+              <button class="file-menu-item" type="button" data-file-action="delete" role="menuitem" disabled>Borrar</button>
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+              <button class="file-menu-item" type="button" data-file-action="back-e360" role="menuitem">Volver a E360</button>
+            </div>
+          </div>
+          <button class="toolbar-button icon-only-button" type="button" id="new-question-button" aria-label="Insertar" title="Insertar">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="edit-question-button" aria-label="Editar" title="Editar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-editar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="delete-question-button" aria-label="Borrar" title="Borrar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-borrar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="refresh-button" aria-label="Refrescar" title="Refrescar">
+            <img class="toolbar-icon" src="./icons/icon-org-refrescar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="filters-row is-disabled" aria-label="Filtros" id="filters-row">
+          <label class="filter-field">
+            <select id="competency-filter" disabled>
+              <option value="">Competencia</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="status-filter" disabled>
+              <option value="">Estado</option>
+              <option value="1">Activa</option>
+              <option value="0">Inactiva</option>
+            </select>
+          </label>
+
+          <label class="search-field questionnaire-search-field">
+            <input id="question-search" type="search" placeholder="Buscar pregunta" disabled />
+            <button type="button" class="search-button" aria-label="Buscar" disabled></button>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrapper">
+            <table class="employees-table questionnaire-table">
+              <thead>
+                <tr>
+                  <th>Competencia</th>
+                  <th>Pregunta</th>
+                  <th>Tipo</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="questions-table-body">
+                <tr>
+                  <td colspan="4" class="table-state">Cargando preguntas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="results-count" id="results-count">0-0 de 0</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="question-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="question-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="question-modal-title">Nueva Pregunta</h2>
+          </div>
+          <button class="modal-close" type="button" id="question-modal-close" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <form class="employee-form" id="question-form">
+          <label class="form-field">
+            <span>Competencia</span>
+            <select name="competency_id" id="question-competency-select" required>
+              <option value="">Selecciona una competencia</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Estado</span>
+            <select name="active" required>
+              <option value="1">Activa</option>
+              <option value="0">Inactiva</option>
+            </select>
+          </label>
+
+          <label class="form-field form-field-full">
+            <span>Pregunta</span>
+            <textarea name="prompt" rows="4" placeholder="Escribe la pregunta a evaluar" required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <p class="form-message" id="question-form-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="question-form-cancel">Cancelar</button>
+              <button class="primary-button" type="submit" id="question-form-submit">Guardar</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Cuestionario.js"></script>
+  </body>
+</html>

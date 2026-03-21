@@ -1,0 +1,6 @@
+<<<<<<< HEAD
+# SEC
+=======
+# REDZEN
+>>>>>>> 3ccc07d9f31858ff7e50da1f8b4f3cf01030b3ea
+SISTEMA EMPRESARIAL DE CALIDAD 

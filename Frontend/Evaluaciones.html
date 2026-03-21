@@ -1,0 +1,237 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluaciones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Evaluaciones.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Evaluaciones</h1>
+        </div>
+
+        <section class="toolbar-row" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="insert" role="menuitem">Insertar</button>
+              <button class="file-menu-item" type="button" data-file-action="edit" role="menuitem" disabled>Editar</button>
+              <button class="file-menu-item" type="button" data-file-action="delete" role="menuitem" disabled>Borrar</button>
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+            </div>
+          </div>
+          <button class="toolbar-button icon-only-button" type="button" id="new-evaluation-button" aria-label="Insertar" title="Insertar">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="edit-evaluation-button" aria-label="Editar" title="Editar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-editar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="delete-evaluation-button" aria-label="Borrar" title="Borrar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-borrar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="refresh-button" aria-label="Refrescar" title="Refrescar">
+            <img class="toolbar-icon" src="./icons/icon-org-refrescar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="filters-row is-disabled" aria-label="Filtros" id="filters-row">
+          <label class="filter-field">
+            <select id="period-filter" disabled>
+              <option value="">Ciclo</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="status-filter" disabled>
+              <option value="">Estado</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="relationship-filter" disabled>
+              <option value="">Relacion</option>
+            </select>
+          </label>
+
+          <label class="search-field evaluations-search-field">
+            <input id="evaluation-search" type="search" placeholder="Buscar evaluacion" disabled />
+            <button type="button" class="search-button" aria-label="Buscar" disabled></button>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrapper">
+            <table class="employees-table evaluations-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Evaluado</th>
+                  <th>Evaluador</th>
+                  <th>Relacion</th>
+                  <th>Ciclo</th>
+                  <th>Calificacion</th>
+                  <th>Estado</th>
+                  <th>Inicio</th>
+                </tr>
+              </thead>
+              <tbody id="evaluations-table-body">
+                <tr>
+                  <td colspan="8" class="table-state">Cargando evaluaciones...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="results-count" id="results-count">0-0 de 0</div>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="evaluation-modal" aria-hidden="true">
+      <section class="modal-panel modal-panel-lg" role="dialog" aria-modal="true" aria-labelledby="evaluation-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="evaluation-modal-title">Nueva Evaluacion</h2>
+          </div>
+          <button class="modal-close" type="button" id="evaluation-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <form class="employee-form evaluation-form" id="evaluation-form">
+          <label class="form-field">
+            <span>Colaborador evaluado</span>
+            <select name="evaluated_employee_id" id="evaluated-employee-select" required>
+              <option value="">Selecciona un colaborador</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Evaluador</span>
+            <select name="evaluator_employee_id" id="evaluator-employee-select">
+              <option value="">Selecciona un evaluador</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Relacion</span>
+            <select name="evaluator_relationship" id="relationship-select" required>
+              <option value="">Selecciona una relacion</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Ciclo</span>
+            <input type="text" name="period_label" placeholder="Q1-2026" required />
+          </label>
+
+          <label class="form-field form-field-full">
+            <span>Comentario general</span>
+            <textarea name="overall_comment" rows="2" placeholder="Comentario general de la evaluacion"></textarea>
+          </label>
+
+          <div class="evaluation-items">
+            <h3>Competencias a evaluar</h3>
+            <div class="evaluation-items-grid" id="evaluation-items-grid">
+              <p class="table-state">Cargando competencias...</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="form-message" id="evaluation-form-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="evaluation-form-cancel">
+                Cancelar
+              </button>
+              <button class="primary-button" type="submit" id="evaluation-form-submit">
+                Guardar evaluacion
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="cycle-generate-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cycle-generate-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="cycle-generate-title">Generar ciclo de evaluacion</h2>
+          </div>
+          <button class="modal-close" type="button" id="cycle-generate-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <form class="employee-form" id="cycle-generate-form">
+          <label class="form-field">
+            <span>Ciclo</span>
+            <input type="text" name="period_label" id="cycle-period-input" placeholder="Q2-2026" required />
+          </label>
+
+          <div class="form-actions">
+            <p class="form-message" id="cycle-generate-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="cycle-generate-cancel">
+                Cancelar
+              </button>
+              <button class="primary-button" type="submit" id="cycle-generate-submit">
+                Generar
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="cycle-result-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="cycle-result-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="cycle-result-title">Resultado de generacion</h2>
+          </div>
+          <button class="modal-close" type="button" id="cycle-result-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <div class="confirm-modal-actions">
+          <p class="form-message" id="cycle-result-message" aria-live="polite"></p>
+          <button class="primary-button" type="button" id="cycle-result-accept">Aceptar</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Evaluaciones.js"></script>
+  </body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asignaciones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Asignaciones.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Asignaciones</h1>
+        </div>
+
+        <section class="toolbar-row" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="insert" role="menuitem">Insertar</button>
+              <button class="file-menu-item" type="button" data-file-action="edit" role="menuitem" disabled>Editar</button>
+              <button class="file-menu-item" type="button" data-file-action="delete" role="menuitem" disabled>Borrar</button>
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+            </div>
+          </div>
+          <button class="toolbar-button icon-only-button" type="button" id="new-assignment-button" aria-label="Insertar" title="Insertar">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="edit-assignment-button" aria-label="Editar" title="Editar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-editar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="delete-assignment-button" aria-label="Borrar" title="Borrar" disabled>
+            <img class="toolbar-icon" src="./icons/icon-org-borrar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="refresh-button" aria-label="Refrescar" title="Refrescar">
+            <img class="toolbar-icon" src="./icons/icon-org-refrescar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="toggle-filters-button" aria-label="Filtrar" title="Filtrar">
+            <img class="toolbar-icon" src="./icons/icon-org-filtrar.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section class="filters-row is-disabled" aria-label="Filtros" id="filters-row">
+          <label class="filter-field">
+            <select id="employee-filter" disabled>
+              <option value="">Empleado</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="evaluator-filter" disabled>
+              <option value="">Evaluador</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="type-filter" disabled>
+              <option value="">Tipo</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="cycle-filter" disabled>
+              <option value="">Ciclo</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="status-filter" disabled>
+              <option value="">Estado</option>
+            </select>
+          </label>
+
+          <label class="search-field assignments-search-field">
+            <input id="assignment-search" type="search" placeholder="Buscar asignacion" disabled />
+            <button type="button" class="search-button" aria-label="Buscar" disabled></button>
+          </label>
+        </section>
+
+        <section class="table-card">
+          <div class="table-wrapper">
+            <table class="employees-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Empleado Evaluado</th>
+                  <th>Evaluador</th>
+                  <th>Tipo Evaluador</th>
+                  <th>Puesto</th>
+                  <th>Area</th>
+                  <th>Ciclo</th>
+                  <th>Progreso</th>
+                  <th>Estado</th>
+                  <th>Fecha Limite</th>
+                </tr>
+              </thead>
+              <tbody id="assignments-table-body">
+                <tr>
+                  <td colspan="10" class="table-state">Cargando datos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="results-count" id="results-count">0-0 de 0</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="assignment-modal" aria-hidden="true">
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="assignment-modal-title">
+        <div class="modal-header">
+          <div>
+            <h2 id="assignment-modal-title">Nueva Asignacion</h2>
+          </div>
+          <button class="modal-close" type="button" id="assignment-modal-close" aria-label="Cerrar">
+            &times;
+          </button>
+        </div>
+
+        <form class="employee-form" id="assignment-form">
+          <label class="form-field">
+            <span>Empleado Evaluado</span>
+            <select name="employeeUserId" id="assignment-employee-select" required>
+              <option value="">Selecciona un empleado</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Evaluador</span>
+            <select name="evaluatorUserId" id="assignment-evaluator-select" required>
+              <option value="">Selecciona un evaluador</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Tipo Evaluador</span>
+            <select name="evaluatorType" id="assignment-evaluator-type-select" required>
+              <option value="">Selecciona un tipo</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Puesto</span>
+            <input type="text" name="position" required />
+          </label>
+
+          <label class="form-field">
+            <span>Area</span>
+            <input type="text" name="area" required />
+          </label>
+
+          <label class="form-field">
+            <span>Ciclo</span>
+            <input type="text" name="cycle" placeholder="Q1-2026" required />
+          </label>
+
+          <label class="form-field">
+            <span>Progreso (%)</span>
+            <input type="number" name="progress" min="0" max="100" value="0" required />
+          </label>
+
+          <label class="form-field">
+            <span>Estado</span>
+            <select name="status" required>
+              <option value="">Selecciona un estado</option>
+              <option value="Activo">Activo</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Fecha Limite</span>
+            <input type="date" name="dueDate" required />
+          </label>
+
+          <div class="form-actions">
+            <p class="form-message" id="assignment-form-message" aria-live="polite"></p>
+            <div class="form-buttons">
+              <button class="secondary-button" type="button" id="assignment-form-cancel">
+                Cancelar
+              </button>
+              <button class="primary-button" type="submit" id="assignment-form-submit">
+                Guardar
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Asignaciones.js"></script>
+  </body>
+</html>

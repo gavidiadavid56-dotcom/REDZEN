@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Reportes.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content reportes-content">
+        <section class="reportes-hero">
+          <div class="reportes-hero-title">
+            <h1>Modulo de Reportes - Evaluacion 360°</h1>
+          </div>
+
+          <section class="toolbar-row reportes-toolbar" aria-label="Acciones">
+            <div class="file-menu">
+              <button class="toolbar-button file-menu-button reportes-action-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+                Archivo
+              </button>
+              <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+                <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+                <button class="file-menu-item" type="button" data-file-action="export" role="menuitem">Exportar CSV</button>
+                <button class="file-menu-item" type="button" data-file-action="print" role="menuitem">Imprimir</button>
+              </div>
+            </div>
+            <button class="toolbar-button file-menu-button reportes-action-button" type="button" id="export-button">Exportar</button>
+            <button class="toolbar-button file-menu-button reportes-action-button" type="button" id="print-button">Imprimir</button>
+            <button class="toolbar-button file-menu-button reportes-action-button" type="button" id="refresh-button">Refrescar</button>
+          </section>
+        </section>
+
+        <section class="filters-row reportes-filters" aria-label="Filtros">
+          <label class="filter-field reportes-filter">
+            <span>Ciclo</span>
+            <select id="cycle-filter"><option value="">Ciclo</option></select>
+          </label>
+          <label class="filter-field reportes-filter">
+            <span>Area</span>
+            <select id="area-filter"><option value="">Area</option></select>
+          </label>
+          <label class="filter-field reportes-filter">
+            <span>Puesto</span>
+            <select id="position-filter"><option value="">Puesto</option></select>
+          </label>
+          <label class="filter-field reportes-filter">
+            <span>Usuario</span>
+            <select id="user-filter"><option value="">Usuario</option></select>
+          </label>
+          <label class="filter-field reportes-filter">
+            <span>Estado</span>
+            <select id="status-filter"><option value="">Estado</option></select>
+          </label>
+          <label class="search-field reportes-search-field">
+            <input id="report-search" type="search" placeholder="Buscar" />
+            <button type="button" class="search-button" aria-label="Buscar"></button>
+          </label>
+        </section>
+
+        <section class="table-card reportes-shell">
+          <div class="reportes-panel-head">
+            <h2>Radar de Competencias</h2>
+            <div class="report-scale">
+              <span class="scale-item s1">1 - Muy Bajo</span>
+              <span class="scale-item s2">2 - Bajo</span>
+              <span class="scale-item s3">3 - Regular</span>
+              <span class="scale-item s4">4 - Alto</span>
+              <span class="scale-item s5">5 - Muy Alto</span>
+            </div>
+          </div>
+
+          <section class="reportes-dashboard">
+            <article class="report-profile-card">
+              <div class="report-user-head">
+                <div class="report-avatar" id="user-avatar">JP</div>
+                <div class="report-user-copy">
+                  <h3 id="selected-user-name">Juan Perez</h3>
+                  <p>Puesto: <strong id="selected-position">Analista TI</strong></p>
+                  <p>Area: <strong id="selected-area">Tecnologia</strong></p>
+                </div>
+              </div>
+
+              <div class="report-score-card">
+                <div class="report-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+                <strong id="general-average-score">0.00</strong>
+                <span>Promedio 360 Final</span>
+              </div>
+
+              <div class="report-mini-legend" id="mini-legend"></div>
+            </article>
+
+            <article class="report-radar-card">
+              <div class="report-radar-stage">
+                <svg viewBox="0 0 520 360" class="report-radar-svg" id="radar-svg" aria-label="Radar de competencias"></svg>
+              </div>
+            </article>
+
+            <aside class="report-side-stack">
+              <article class="report-side-card">
+                <div class="report-side-title">Promedio por Area</div>
+                <div class="bars-horizontal compact-bars" id="area-bars"></div>
+              </article>
+
+              <article class="report-side-card">
+                <div class="report-side-title">Promedio por Competencia</div>
+                <div class="bars-horizontal compact-bars" id="competency-bars"></div>
+              </article>
+
+              <article class="report-side-card">
+                <div class="report-side-title">Usuarios y Calificaciones</div>
+                <div class="table-wrapper">
+                  <table class="report-mini-table">
+                    <thead>
+                      <tr>
+                        <th>Usuario</th>
+                        <th>Auto</th>
+                        <th>Jefe</th>
+                        <th>Pares</th>
+                        <th>Subordinados</th>
+                        <th>Media 360°</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mini-score-table-body">
+                      <tr>
+                        <td colspan="6" class="table-state">Cargando...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </aside>
+          </section>
+
+          <section class="report-detail-card">
+            <div class="report-detail-head">
+              <h3>Detalle de Competencias</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Competencia</th>
+                    <th>Auto</th>
+                    <th>Jefe</th>
+                    <th>Pares</th>
+                    <th>Subordinados</th>
+                    <th>Media 360°</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-table-body">
+                  <tr>
+                    <td colspan="6" class="table-state">Cargando detalle...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Reportes.js"></script>
+  </body>
+</html>

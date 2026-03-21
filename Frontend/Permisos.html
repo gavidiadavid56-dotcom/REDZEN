@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permisos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Permisos.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content">
+        <div class="org-page-title">
+          <h1>Modulo de Permisos</h1>
+        </div>
+
+        <section class="toolbar-row permissions-toolbar" aria-label="Acciones">
+          <div class="file-menu">
+            <button class="toolbar-button file-menu-button" type="button" id="file-menu-button" aria-haspopup="true" aria-expanded="false">
+              Archivo
+            </button>
+            <div class="file-menu-panel hidden" id="file-menu-panel" role="menu" aria-label="Archivo">
+              <button class="file-menu-item" type="button" data-file-action="refresh" role="menuitem">Refrescar</button>
+              <button class="file-menu-item" type="button" data-file-action="filter" role="menuitem">Filtrar</button>
+            </div>
+          </div>
+          <button class="toolbar-button file-menu-button" type="button" id="new-permission-button">Nuevo Permiso</button>
+          <button class="toolbar-button file-menu-button" type="button" id="search-permissions-button">Buscar</button>
+        </section>
+
+        <section class="permissions-strip" aria-label="Filtros superiores">
+          <label class="filter-field">
+            <select id="user-status-filter">
+              <option value="">Estado usuario</option>
+              <option value="active">Activo</option>
+              <option value="inactive">Inactivo</option>
+              <option value="pending">Pendiente</option>
+              <option value="blocked">Bloqueado</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <select id="permission-module-filter">
+              <option value="">Modulo permiso</option>
+            </select>
+          </label>
+
+          <label class="search-field permissions-search-field">
+            <input id="global-search" type="search" placeholder="Buscar usuario o permiso" />
+            <button type="button" class="search-button" aria-label="Buscar"></button>
+          </label>
+        </section>
+
+        <section class="permissions-grid">
+          <article class="table-card permissions-card">
+            <div class="permissions-card-head">
+              <div>
+                <h2>Catalogo de Usuarios</h2>
+                <p>Usuarios registrados en el sistema.</p>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="permissions-table users-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Puesto</th>
+                    <th>Area</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <tr>
+                    <td colspan="6" class="table-state">Cargando usuarios...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="table-card permissions-card">
+            <div class="permissions-card-head">
+              <div>
+                <h2>Catalogo de Permisos</h2>
+                <p>Permisos disponibles del sistema.</p>
+              </div>
+              <div class="permissions-actions">
+                <button class="primary-button permissions-primary" type="button" id="assign-all-permissions-button">
+                  Asignar todos
+                </button>
+                <button class="primary-button permissions-primary" type="button" id="assign-permission-button">
+                  Asignar permiso
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="permissions-table system-permissions-table">
+                <thead>
+                  <tr>
+                    <th>Codigo</th>
+                    <th>Permiso</th>
+                    <th>Modulo</th>
+                  </tr>
+                </thead>
+                <tbody id="permissions-table-body">
+                  <tr>
+                    <td colspan="3" class="table-state">Cargando permisos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="table-card permissions-summary-card">
+          <div class="permissions-summary">
+            <span>Usuarios: <strong id="users-count">0</strong></span>
+            <span>Permisos del sistema: <strong id="permissions-count">0</strong></span>
+            <span>Usuario seleccionado: <strong id="selected-user-label">Ninguno</strong></span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./Permisos.js"></script>
+  </body>
+</html>

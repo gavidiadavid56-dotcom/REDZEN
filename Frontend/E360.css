@@ -1,0 +1,251 @@
+@import "./Org.css";
+
+.e360-toolbar {
+  gap: 10px;
+  padding-left: 32px;
+}
+
+.e360-toolbar .toolbar-button.is-active {
+  background: rgba(207, 45, 45, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(207, 45, 45, 0.22);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.e360-header-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.e360-summary-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(247, 246, 248, 0.92));
+  box-shadow: 0 14px 28px rgba(21, 18, 31, 0.06);
+  padding: 18px 20px;
+}
+
+.e360-summary-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.e360-summary-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.e360-summary-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.e360-filters {
+  grid-template-columns: minmax(220px, 0.9fr) minmax(180px, 0.8fr) minmax(320px, 1.8fr);
+  margin-bottom: 18px;
+}
+
+.e360-search-field {
+  min-width: 320px;
+}
+
+.e360-card {
+  display: grid;
+  gap: 18px;
+}
+
+.e360-questions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 18px 0;
+}
+
+.e360-questions-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.e360-questions-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.e360-go-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 1px solid rgba(207, 45, 45, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 245, 245, 0.94));
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.e360-go-button img,
+.e360-row-link img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.e360-row-link {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.e360-table {
+  min-width: 1340px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.e360-table th,
+.e360-table td {
+  padding: 12px 10px;
+  border: 1px solid rgba(211, 211, 215, 0.9);
+  vertical-align: top;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.e360-table th {
+  background: rgba(241, 240, 243, 0.98);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.e360-table th:nth-child(4),
+.e360-table td:nth-child(4) {
+  text-align: center;
+  width: 74px;
+  min-width: 74px;
+}
+
+.e360-table th:nth-child(n + 4):nth-child(-n + 8),
+.e360-table td:nth-child(n + 4):nth-child(-n + 8) {
+  text-align: center;
+  width: 58px;
+  min-width: 58px;
+}
+
+.e360-table td:nth-child(1) {
+  width: 56px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.e360-table td:nth-child(2) {
+  min-width: 420px;
+}
+
+.e360-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.e360-rating input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.e360-question-row.is-answered td {
+  background: rgba(108, 151, 70, 0.06);
+}
+
+.e360-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 0 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.e360-stats-row strong {
+  font-size: 1rem;
+}
+
+.e360-observations {
+  display: grid;
+  gap: 8px;
+  padding: 0 18px 18px;
+}
+
+.e360-observations span {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.e360-observations textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  font: inherit;
+}
+
+@media (max-width: 1240px) {
+  .e360-header-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .e360-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .e360-search-field {
+    grid-column: 1 / -1;
+    min-width: 100%;
+  }
+
+  .e360-questions-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .e360-toolbar {
+    padding-left: 16px;
+  }
+
+  .e360-header-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .e360-stats-row {
+    gap: 12px;
+    flex-direction: column;
+  }
+}

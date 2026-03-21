@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edicion de Puestos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./PuestosEdicion.css" />
+  </head>
+  <body>
+    <main class="org-main">
+      <div class="module-loading-screen" id="module-loading-screen" aria-live="polite">
+        <div class="module-loading-spinner" aria-hidden="true"></div>
+        <p>Cargando modulo...</p>
+      </div>
+
+      <header class="org-header">
+        <div class="org-topbar"></div>
+      </header>
+
+      <div class="org-module-tabs" id="module-tabs" aria-label="Modulos abiertos"></div>
+
+      <section class="org-content puestos-editor-content">
+        <div class="org-page-title">
+          <h1>Modulo de Descripci&#243;n de Puestos</h1>
+        </div>
+        <section class="toolbar-row editor-toolbar" aria-label="Acciones de edicion">
+          <button class="toolbar-button icon-only-button" type="button" id="approve-button" aria-label="Aprobar" title="Aprobar">
+            <img class="toolbar-icon" src="./icons/aprobar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="new-version-button" aria-label="Nueva version" title="Nueva version">
+            <img class="toolbar-icon" src="./icons/icon-org-insertar.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="export-pdf-button" aria-label="Exportar PDF" title="Exportar PDF">
+            <img class="toolbar-icon" src="./icons/icon-documentos.png" alt="" aria-hidden="true" />
+          </button>
+          <button class="toolbar-button icon-only-button" type="button" id="back-to-catalog-button" aria-label="Volver" title="Volver">
+            <img class="toolbar-icon" src="./icons/icon-home.png" alt="" aria-hidden="true" />
+          </button>
+        </section>
+
+        <form id="position-editor-form" class="position-editor-form">
+          <section class="layout-top">
+            <article class="editor-card card-code">
+              <h2>Codigo</h2>
+              <div class="form-grid">
+                <label class="form-row">
+                  <span>Codigo</span>
+                  <input type="text" name="code" placeholder="PST-001" />
+                </label>
+                <label class="form-row row-wide">
+                  <span>Puesto</span>
+                  <input type="text" name="name" required />
+                </label>
+
+                <label class="form-row row-wide">
+                  <span>Area</span>
+                  <input type="text" name="area" required />
+                </label>
+                <label class="form-row">
+                  <span>Nivel</span>
+                  <select name="level" required>
+                    <option value="">Selecciona</option>
+                    <option value="Operativo">Operativo</option>
+                    <option value="Coordinacion">Coordinacion</option>
+                    <option value="Gerencia">Gerencia</option>
+                    <option value="Direccion">Direccion</option>
+                  </select>
+                </label>
+                <label class="form-row">
+                  <span>Tipo</span>
+                  <input type="text" name="jobType" placeholder="Confianza" />
+                </label>
+
+                <label class="form-row row-wide">
+                  <span>Reporta a</span>
+                  <select name="reportsTo" id="reports-to-select">
+                    <option value="">Selecciona jefe directo</option>
+                  </select>
+                </label>
+                <label class="form-row">
+                  <span>Estado</span>
+                  <select name="status" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                  </select>
+                </label>
+                <label class="form-row">
+                  <span>Version</span>
+                  <input type="text" name="version" placeholder="v1.0" required />
+                </label>
+              </div>
+
+              <div class="hidden-fields" aria-hidden="true">
+                <input type="text" name="manager" />
+                <input type="text" name="directReports" />
+                <input type="number" name="teamSize" min="0" step="1" value="0" />
+                <input type="text" name="location" />
+              </div>
+            </article>
+
+            <aside class="editor-card card-status">
+              <h2>Estado</h2>
+              <div class="status-chip" id="status-chip">Activo</div>
+              <div class="status-meta">
+                <span>Fecha Actualizacion</span>
+                <strong id="updated-at-display">Sin fecha</strong>
+              </div>
+            </aside>
+          </section>
+
+          <section class="editor-card card-purpose detail-tab-panel active" data-detail-panel="general">
+            <h2>Objetivo del Puesto</h2>
+            <textarea
+              name="purpose"
+              rows="2"
+              placeholder="Administrar y supervisar la infraestructura tecnologica del instituto."
+            ></textarea>
+          </section>
+
+          <section class="editor-card card-functions detail-tab-panel" data-detail-panel="responsibilities">
+            <div class="card-head">
+              <h2>Detalle de Funciones</h2>
+            </div>
+            <div class="responsibility-editor">
+              <input type="text" id="responsibility-activity" placeholder="Funcion / actividad" />
+              <select id="responsibility-type">
+                <option value="Estrategica">Estrategica</option>
+                <option value="Tactica">Tactica</option>
+                <option value="Operativa">Operativa</option>
+              </select>
+              <select id="responsibility-priority">
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+              <input type="number" id="responsibility-time" min="0" max="100" step="1" placeholder="% Tiempo" />
+              <input type="text" id="responsibility-evidence" placeholder="Evidencia / entregable" />
+              <button type="button" class="table-add-button" id="add-responsibility-button">Agregar</button>
+            </div>
+            <div class="responsibility-table-wrap">
+              <table class="responsibility-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Funcion</th>
+                    <th>Tipo</th>
+                    <th>Prioridad</th>
+                    <th>% Tiempo</th>
+                    <th>Evidencia</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="responsibilities-table-body">
+                  <tr>
+                    <td colspan="7" class="competency-empty">Sin funciones registradas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <textarea class="detail-textarea hidden-field" name="responsibilitiesText" rows="8"></textarea>
+          </section>
+
+          <section class="layout-bottom">
+            <article class="editor-card card-requirements">
+              <h2>Requisitos del Puesto</h2>
+              <div class="bullet-grid">
+                <label class="field-stack">
+                  <span>Escolaridad Minima</span>
+                  <input type="text" name="education" />
+                </label>
+                <label class="field-stack">
+                  <span>Experiencia Minima</span>
+                  <input type="text" name="experience" />
+                </label>
+                <label class="field-stack">
+                  <span>Conocimientos Tecnicos</span>
+                  <textarea name="technicalKnowledge" rows="3"></textarea>
+                </label>
+                <label class="field-stack">
+                  <span>Certificaciones</span>
+                  <input type="text" name="certifications" />
+                </label>
+                <label class="field-stack">
+                  <span>Herramientas</span>
+                  <input type="text" name="tools" />
+                </label>
+              </div>
+            </article>
+
+            <article class="editor-card card-competencies detail-tab-panel" data-detail-panel="competencies">
+              <h2>Competencias Clave</h2>
+              <div class="competency-picker">
+                <select id="competency-catalog-select">
+                  <option value="">Selecciona una competencia...</option>
+                </select>
+                <button type="button" class="table-add-button" id="add-competency-button">Agregar</button>
+              </div>
+              <div class="competency-table-wrap">
+                <table class="competency-table">
+                  <thead>
+                    <tr>
+                      <th>Competencia</th>
+                      <th>Tipo</th>
+                      <th>Nivel</th>
+                      <th>Peso %</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="selected-competencies-body">
+                    <tr>
+                      <td colspan="5" class="competency-empty">Sin competencias seleccionadas.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <textarea name="competenciesText" hidden></textarea>
+            </article>
+          </section>
+
+          <section class="editor-card detail-tab-panel" data-detail-panel="documents">
+            <h2>Observaciones</h2>
+            <textarea class="detail-textarea" name="documentsText" rows="5"></textarea>
+          </section>
+        </form>
+
+        <section class="print-sheet" id="print-sheet" aria-hidden="true">
+          <header class="print-header">
+            <div class="print-brand">
+              <img src="./icons/LOGOPDF.PNG" alt="Soñar Despierto" />
+            </div>
+            <div class="print-title-wrap">
+              <div class="print-title-row">
+                <h1>Descripcion de Puesto</h1>
+                <div class="print-code">Codigo <strong id="print-code">PST-000</strong></div>
+              </div>
+              <p id="print-org-name">Instituto Sonar Despierto</p>
+            </div>
+          </header>
+
+          <section class="print-grid">
+            <article class="print-card">
+              <h2>Datos Generales</h2>
+              <div class="print-fields">
+                <div><span>Codigo:</span> <strong id="print-code-2">PST-000</strong></div>
+                <div><span>Puesto:</span> <strong id="print-name">Sin puesto</strong></div>
+                <div><span>Area:</span> <strong id="print-area">Sin area</strong></div>
+                <div><span>Nivel:</span> <strong id="print-level">Sin nivel</strong></div>
+                <div><span>Tipo:</span> <strong id="print-type">Sin tipo</strong></div>
+                <div><span>Estado:</span> <strong id="print-status">Sin estado</strong></div>
+                <div><span>Reporta a:</span> <strong id="print-reports-to">Sin dato</strong></div>
+                <div><span>Version:</span> <strong id="print-version">v1.0</strong></div>
+                <div><span>Puestos a Cargo:</span> <strong id="print-team-size">0</strong></div>
+                <div><span>Fecha Actualizacion:</span> <strong id="print-updated-at">Sin fecha</strong></div>
+              </div>
+            </article>
+
+            <article class="print-card">
+              <h2>Objetivo del Puesto</h2>
+              <p class="print-paragraph" id="print-purpose">Sin objetivo.</p>
+            </article>
+
+            <article class="print-card">
+              <h2>Requisitos del Puesto</h2>
+              <ul class="print-list" id="print-requirements-list">
+                <li>Sin requisitos capturados.</li>
+              </ul>
+            </article>
+
+            <article class="print-card print-card-functions">
+              <h2>Detalle de Funciones</h2>
+              <table class="print-table print-functions-table">
+                <colgroup>
+                  <col style="width: 7%" />
+                  <col style="width: 43%" />
+                  <col style="width: 17%" />
+                  <col style="width: 18%" />
+                  <col style="width: 15%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Funcion</th>
+                    <th>Tipo</th>
+                    <th>Prioridad</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="print-functions-body">
+                  <tr>
+                    <td colspan="5">Sin funciones registradas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="print-card">
+              <h2>Competencias Clave</h2>
+              <ul class="print-list" id="print-competencies-list">
+                <li>Sin competencias capturadas.</li>
+              </ul>
+            </article>
+
+            <article class="print-card">
+              <h2>Observaciones</h2>
+              <ul class="print-list" id="print-observations-list">
+                <li>Sin observaciones.</li>
+              </ul>
+            </article>
+          </section>
+
+          <footer class="print-footer">
+            <div>
+              <span>Version: <strong id="print-footer-version">v1.0</strong></span>
+              <span>Fecha de Actualizacion: <strong id="print-footer-date">Sin fecha</strong></span>
+            </div>
+            <div>
+              <span>Aprobado por: <strong id="print-footer-approver">Sin definir</strong></span>
+            </div>
+          </footer>
+        </section>
+
+        <nav class="hidden-tabs" id="position-detail-tabs" aria-hidden="true">
+          <button type="button" data-detail-tab="general"></button>
+          <button type="button" data-detail-tab="responsibilities"></button>
+          <button type="button" data-detail-tab="competencies"></button>
+          <button type="button" data-detail-tab="documents"></button>
+        </nav>
+
+        <p class="form-message" id="editor-form-message" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./profile-menu.js"></script>
+    <script src="./PuestosEdicion.js"></script>
+  </body>
+</html>
